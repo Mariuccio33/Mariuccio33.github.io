@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calcola il TFR maturato con un calcolatore gratuito. Inserisci la retribuzione annua utile e gli anni e mesi lavorati.">
+<title>Calcolo TFR Online – Calcola Facile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+<a class="brand" href="index.html">
+<span class="brand-mark">CF</span>
+<span>CALCOLA <b>FACILE</b></span>
+</a>
+<nav>
+<a href="index.html#strumenti">Strumenti</a>
+<a href="come-funziona.html">Come funziona</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+
+<main class="page-wrap">
+
+<a class="back" href="index.html">← Tutti gli strumenti</a>
+
+<div class="eyebrow" style="margin-top:30px">
+CALCOLATORE GRATUITO
+</div>
+
+<h1>Calcolo TFR</h1>
+
+<p class="lead">
+Scopri una stima del TFR maturato in base
+alla retribuzione annua utile e alla durata
+del rapporto di lavoro.
+</p>
+
+<section class="calculator">
+
+<label class="field">
+<span>Retribuzione annua lorda utile al TFR (€)</span>
+<input id="salary" type="number" min="0"
+step="0.01" placeholder="Es. 24000">
+</label>
+
+<label class="field">
+<span>Anni lavorati</span>
+<input id="years" type="number" min="0"
+max="60" step="1" placeholder="Es. 2">
+</label>
+
+<label class="field">
+<span>Mesi aggiuntivi (da 0 a 11)</span>
+<input id="months" type="number" min="0"
+max="11" step="1" placeholder="Es. 6">
+</label>
+
+<button class="calc-button" id="calculate">
+Calcola il mio TFR
+</button>
+
+<div class="result" id="result" aria-live="polite"></div>
+
+</section>
+
+<section class="info">
+
+<h2>Che cos'è il TFR?</h2>
+
+<p>
+Il Trattamento di Fine Rapporto è una somma
+che viene accantonata durante il rapporto
+di lavoro e generalmente viene liquidata
+alla sua cessazione, secondo le regole applicabili.
+</p>
+
+<h2>Come si calcola il TFR?</h2>
+
+<p>
+In linea generale, la quota annua di TFR
+si determina dividendo la retribuzione annua
+utile per 13,5.
+</p>
+
+<h2>Formula utilizzata</h2>
+
+<p>
+TFR teorico = retribuzione annua utile
+divisa per 13,5, moltiplicata per gli anni
+e le frazioni di anno lavorate.
+</p>
+
+<h2>Esempio pratico</h2>
+
+<p>
+Con una retribuzione annua utile di 24.000 euro,
+la quota teorica per un anno intero è circa
+1.777,78 euro, prima della rivalutazione
+e della tassazione.
+</p>
+
+<h2>Attenzione alla stima</h2>
+
+<p>
+Questo calcolatore applica una retribuzione
+annua costante per tutto il periodo.
+Non considera eventuali variazioni salariali,
+la rivalutazione annuale delle quote già
+accantonate, anticipazioni, contributi al
+fondo pensione o imposte.
+</p>
+
+<p>
+Per conoscere il TFR effettivamente spettante
+è necessario considerare la storia retributiva
+e la situazione contrattuale individuale.
+</p>
+
+</section>
+
+<p class="note">
+Calcola Facile offre strumenti informativi gratuiti.
+Il risultato è una stima orientativa e non
+sostituisce il conteggio ufficiale del datore
+di lavoro o di un consulente.
+</p>
+
+</main>
+
+<footer>
+<a class="brand small" href="index.html">
+CALCOLA <b>FACILE</b>
+</a>
+<span>© 2026 Calcola Facile</span>
+<div>
+<a href="privacy.html">Privacy</a>
+<a href="come-funziona.html">Informazioni</a>
+</div>
+</footer>
+
+<script>
+const salary = document.getElementById('salary');
+const years = document.getElementById('years');
+const months = document.getElementById('months');
+const result = document.getElementById('result');
+
+document.getElementById('calculate').onclick = () => {
+
+const s = Number(salary.value);
+const y = Number(years.value);
+const m = Number(months.value);
+
+if (
+salary.value.trim() === '' ||
+years.value.trim() === '' ||
+months.value.trim() === '' ||
+!Number.isFinite(s) ||
+!Number.isInteger(y) ||
+!Number.isInteger(m) ||
+s <= 0 ||
+y < 0 ||
+y > 60 ||
+m < 0 ||
+m > 11 ||
+(y === 0 && m === 0)
+) {
+result.style.display = 'block';
+result.textContent =
+'Controlla i dati: inserisci una retribuzione positiva, anni da 0 a 60 e mesi da 0 a 11.';
+return;
+}
+
+const totalMonths = y * 12 + m;
+const tfr = (s / 13.5) * (totalMonths / 12);
+
+const formatted = new Intl.NumberFormat('it-IT', {
+style: 'currency',
+currency: 'EUR'
+}).format(tfr);
+
+result.style.display = 'block';
+result.innerHTML =
+'TFR teorico stimato:' +
+'<strong>' + formatted + '</strong>';
+};
+</script>
+
+</body>
+</html>
