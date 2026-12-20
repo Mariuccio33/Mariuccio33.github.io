@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calcola la tredicesima mensilità: inserisci lo stipendio lordo e i mesi maturati per ottenere una stima gratuita.">
+<title>Calcolo Tredicesima Online – Calcola Facile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+<a class="brand" href="index.html">
+<span class="brand-mark">CF</span>
+<span>CALCOLA <b>FACILE</b></span>
+</a>
+<nav>
+<a href="index.html#strumenti">Strumenti</a>
+<a href="come-funziona.html">Come funziona</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+
+<main class="page-wrap">
+
+<a class="back" href="index.html">← Tutti gli strumenti</a>
+
+<div class="eyebrow" style="margin-top:30px">
+CALCOLATORE GRATUITO
+</div>
+
+<h1>Calcolo tredicesima</h1>
+
+<p class="lead">
+Calcola quanto potresti maturare di tredicesima
+in base allo stipendio lordo mensile e ai mesi
+di lavoro utili.
+</p>
+
+<section class="calculator">
+
+<label class="field">
+<span>Stipendio lordo mensile (€)</span>
+<input id="salary" type="number" min="0"
+step="0.01" placeholder="Es. 1500">
+</label>
+
+<label class="field">
+<span>Mensilità maturate (da 1 a 12)</span>
+<input id="months" type="number" min="1"
+max="12" step="1" placeholder="Es. 10">
+</label>
+
+<button class="calc-button" id="calculate">
+Calcola tredicesima
+</button>
+
+<div class="result" id="result" aria-live="polite"></div>
+
+</section>
+
+<section class="info">
+
+<h2>Come si calcola la tredicesima?</h2>
+
+<p>
+La tredicesima è una mensilità aggiuntiva che
+generalmente matura durante l'anno.
+Per una stima semplificata si divide la
+retribuzione mensile utile per 12 e si
+moltiplica per i mesi maturati.
+</p>
+
+<h2>Formula utilizzata</h2>
+
+<p>
+Tredicesima lorda stimata =
+stipendio lordo mensile × mesi maturati ÷ 12.
+</p>
+
+<h2>Esempio pratico</h2>
+
+<p>
+Con uno stipendio lordo mensile di 1.500 euro
+e 12 mensilità maturate, la tredicesima lorda
+stimata è di 1.500 euro.
+Con 6 mensilità maturate, è di 750 euro.
+</p>
+
+<h2>Attenzione</h2>
+
+<p>
+Questo calcolatore fornisce una stima indicativa
+e non calcola la tredicesima netta.
+La retribuzione utile, le assenze, i periodi
+di lavoro e le regole di maturazione possono
+variare in base al contratto collettivo
+applicato e alla situazione lavorativa.
+</p>
+
+</section>
+
+<p class="note">
+Calcola Facile offre strumenti informativi gratuiti.
+I risultati non sostituiscono un conteggio
+ufficiale del datore di lavoro o di un consulente.
+</p>
+
+</main>
+
+<footer>
+<a class="brand small" href="index.html">
+CALCOLA <b>FACILE</b>
+</a>
+<span>© 2026 Calcola Facile</span>
+<div>
+<a href="privacy.html">Privacy</a>
+<a href="come-funziona.html">Informazioni</a>
+</div>
+</footer>
+
+<script>
+const salary = document.getElementById('salary');
+const months = document.getElementById('months');
+const result = document.getElementById('result');
+
+document.getElementById('calculate').onclick = () => {
+
+const s = Number(salary.value);
+const m = Number(months.value);
+
+if (!salary.value || !months.value ||
+s <= 0 || !Number.isInteger(m) ||
+m < 1 || m > 12) {
+result.style.display = 'block';
+result.textContent =
+'Inserisci uno stipendio valido e un numero di mensilità da 1 a 12.';
+return;
+}
+
+const total = s * m / 12;
+
+const formatted = new Intl.NumberFormat('it-IT', {
+style: 'currency',
+currency: 'EUR'
+}).format(total);
+
+result.style.display = 'block';
+result.innerHTML =
+'Tredicesima lorda stimata:' +
+'<strong>' + formatted + '</strong>';
+};
+</script>
+
+</body>
+</html>
